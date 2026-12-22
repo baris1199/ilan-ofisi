@@ -102,7 +102,7 @@ async function basla() {
   const dugme = $('#dur'), az = matchMedia('(prefers-reduced-motion: reduce)');
   const ayarla = d => { dugme.setAttribute('aria-pressed', d); dugme.textContent = d ? 'Hareketi başlat' : 'Hareketi durdur'; sahne?.hareket(!d); listele(); };
   if (!sahne) dugme.hidden = true; dugme.onclick = () => ayarla(dugme.getAttribute('aria-pressed') !== 'true'); if (az.matches) ayarla(true);
-  await yenile(); setInterval(() => { if (!document.hidden) yenile(); }, uzak ? 120000 : 5000); setInterval(listele, 1000);
+  await yenile(); setInterval(() => { if (!document.hidden) yenile(); }, uzak ? 180000 : 5000); setInterval(listele, 1000);
   if (uzak) document.addEventListener('visibilitychange', () => { if (!document.hidden && son && Date.now() - son.t > 180000) yenile(); });
 }
 async function girisYap() {
