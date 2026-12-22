@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.github.com; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
+<title>İlan Ofisi</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%231b7f6d' d='M1 1h6v6H1z'/%3E%3Cpath fill='%23fff' d='M2 3h1v1H2zM5 3h1v1H5zM2 5h4v1H2z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="ofis.css">
+</head>
+<body>
+<main id="uygulama" hidden>
+  <section id="panel" aria-label="Ofis bilgisi">
+    <header>
+      <h1>İlan Ofisi</h1>
+      <p id="ozet"></p>
+      <div class="sekmeler" role="tablist">
+        <button role="tab" id="s-ofis" aria-controls="p-ofis" aria-selected="true">Ofis</button>
+        <button role="tab" id="s-ilan" aria-controls="p-ilan" aria-selected="false" tabindex="-1">İlanlar</button>
+      </div>
+    </header>
+    <div id="p-ofis" role="tabpanel" aria-labelledby="s-ofis" class="kaydir">
+      <h2>Resepsiyona sor</h2>
+      <p id="cevap" role="status">Buyurun, kimi sormuştunuz?</p>
+      <div id="sorular"><button type="button">Kimler çalışıyor?</button><button type="button">Kimler molada?</button><button type="button">Bugün hangi ilanlar var?</button></div>
+      <form id="sor"><label for="soru" class="gizli">Sorunuz</label><input id="soru" maxlength="120" autocomplete="off" placeholder="CV Editörü ne yapıyor?"><button>Sor</button></form>
+      <h2>İlan ekibi</h2><ul id="ekip" class="kisiler"></ul>
+      <p class="not">İşi olan masasına geçer, işi biten molaya çıkar. Yakından bakmak için birine tıklayın.</p>
+    </div>
+    <div id="p-ilan" role="tabpanel" aria-labelledby="s-ilan" class="kaydir" hidden></div>
+    <footer><span id="haber"></span><button id="dur" aria-pressed="false">Hareketi durdur</button></footer>
+  </section>
+  <section id="sahne" aria-label="Üç boyutlu ofis"><div id="etiketler" aria-hidden="true"></div></section>
+</main>
+<form id="giris" hidden>
+  <h1>İlan Ofisi</h1>
+  <label for="parola">Parola</label>
+  <input id="parola" type="password" autocomplete="current-password" required>
+  <label class="hatirla"><input id="hatirla" type="checkbox"> Bu cihazda hatırla</label>
+  <button id="gir">Ofise gir</button>
+  <p id="hata" role="alert"></p>
+</form>
+<noscript>Bu sayfa için JavaScript gerekli.</noscript>
+<script type="module" src="ofis.js"></script>
+</body>
+</html>
