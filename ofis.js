@@ -7,10 +7,16 @@ const repo = uzak ? `${location.hostname.split('.')[0]}/${location.pathname.spli
 const ANAHTAR = 'ilan-ofisi-anahtar';
 
 async function getir(ad) {
-  const url = uzak ? `https://api.github.com/repos/${repo}/contents/${ad}.json?ref=${ad}` : `${deneme ? '/sifreli/' : '/veri/'}${ad}`;
-  const y = await fetch(url, { cache: 'no-cache', headers: uzak ? { Accept: 'application/vnd.github.raw+json' } : {} });
-  if (!y.ok) throw Object.assign(new Error('ulasilamadi'), { kod: y.status });
-  return y.json();
+  // İnternette önce sınırsıza yakın ham dosya adresi, olmazsa saatte 60 istek veren API.
+  const yollar = uzak ? [[`https://raw.githubusercontent.com/${repo}/${ad}/${ad}.json`, {}], [`https://api.github.com/repos/${repo}/contents/${ad}.json?ref=${ad}`, { Accept: 'application/vnd.github.raw+json' }]]
+    : [[`${deneme ? '/sifreli/' : '/veri/'}${ad}`, {}]];
+  let kod;
+  for (const [url, headers] of yollar) {
+    const y = await fetch(url, { cache: 'no-cache', headers }).catch(() => null);
+    if (y?.ok) return y.json();
+    kod = y?.status;
+  }
+  throw Object.assign(new Error('ulasilamadi'), { kod });
 }
 let ham = null; // { tuz, bayt } parola bir kez türetilir
 async function turet(parola, z) {
